@@ -10,8 +10,9 @@ export const utils = {
         throw new Error("Formato inválido: O JSON precisa ter uma propriedade 'items' (array).");
       }
       return { success: true, data: parsed };
-    } catch (err) {
-      return { success: false, error: err.message || "JSON inválido. Verifique a sintaxe." };
+    } catch (err: unknown) {
+      const errorMessage = err instanceof Error ? err.message : "JSON inválido. Verifique a sintaxe.";
+      return { success: false, error: errorMessage };
     }
   }
 };
